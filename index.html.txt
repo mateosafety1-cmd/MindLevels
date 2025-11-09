@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mind Levels</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon-192.png" sizes="192x192">
+</head>
+<body>
+    <div class="game-container">
+        <h1>Mind Levels</h1>
+        <p>Mejor nivel alcanzado: <span id="bestLevel">0</span></p>
+        <p>Nivel actual: <span id="currentLevel">1</span></p>
+        <div id="puzzle-container"></div>
+        <div id="options-container"></div>
+        <button id="next-button" style="display:none;">Siguiente Nivel</button>
+        <button id="toggle-music">🎵 Música ON/OFF</button>
+    </div>
+
+    <script src="game.js"></script>
+    <script>
+        // Música de fondo con JavaScript
+        const music = new Audio('music/music.mp3');
+        music.loop = true;
+        music.volume = 0.5;
+
+        const toggleMusic = document.getElementById('toggle-music');
+        toggleMusic.addEventListener('click', () => {
+            if (music.paused) {
+                music.play();
+                toggleMusic.textContent = '🎵 Música ON';
+            } else {
+                music.pause();
+                toggleMusic.textContent = '🎵 Música OFF';
+            }
+        });
+    </script>
+</body>
+</html>

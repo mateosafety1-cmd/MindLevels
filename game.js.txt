@@ -1,0 +1,37 @@
+let currentLevel = 1;
+let bestLevel = localStorage.getItem('bestLevel') || 0;
+
+const currentLevelEl = document.getElementById('currentLevel');
+const bestLevelEl = document.getElementById('bestLevel');
+const puzzleContainer = document.getElementById('puzzle-container');
+const optionsContainer = document.getElementById('options-container');
+const nextButton = document.getElementById('next-button');
+
+function updateDisplay() {
+    currentLevelEl.textContent = currentLevel;
+    bestLevelEl.textContent = bestLevel;
+}
+
+function generatePuzzle() {
+    puzzleContainer.textContent = `Puzzle del nivel ${currentLevel}`;
+    optionsContainer.innerHTML = '';
+    for (let i = 1; i <= 4; i++) {
+        const btn = document.createElement('button');
+        btn.textContent = `Opción ${i}`;
+        btn.onclick = () => handleOptionClick(i);
+        optionsContainer.appendChild(btn);
+    }
+}
+
+function handleOptionClick(selectedOption) {
+    currentLevel++;
+    if (currentLevel > bestLevel) {
+        bestLevel = currentLevel;
+        localStorage.setItem('bestLevel', bestLevel);
+    }
+    updateDisplay();
+    generatePuzzle();
+}
+
+updateDisplay();
+generatePuzzle();
